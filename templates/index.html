@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Engineering Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chat-container">
+    <h2>🤖 Engineering Chatbot</h2>
+
+    <div id="chat-box"></div>
+
+    <div class="input-area">
+        <input id="input" placeholder="Type your message..." />
+        <button onclick="send()">Send</button>
+    </div>
+</div>
+
+<script>
+const input = document.getElementById("input");
+
+input.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        send();
+    }
+});
+
+function send() {
+    let msg = input.value.trim();
+    if (msg === "") return;
+
+    let box = document.getElementById("chat-box");
+
+    // User bubble
+    box.innerHTML += `<div class="user-msg">${msg}</div>`;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+        // Bot bubble
+        box.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+    });
+
+    input.value = ""; // clear input ✅
+}
+</script>
+
+</body>
+</html>
