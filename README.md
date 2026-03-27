@@ -14,9 +14,7 @@ It intelligently routes user queries to different engineering domain experts.
   - Construction Engineer
   - Underground Transmission Engineer
 - LLM-based intelligent routing using LangGraph
-- Local LLM integration using Ollama (no paid APIs)
-- Interactive web UI using Flask
-- Chat bubbles and Enter-to-send functionality
+- Local LLM integration using Ollama
 
 ---
 
